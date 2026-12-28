@@ -1,82 +1,71 @@
-Customer Sales Performance Dashboard
+# Customer Sales Performance Dashboard
 
-Project Overview
-Developed an interactive Customer Sales Performance Dashboard using Microsoft Power BI to analyze sales performance and generate meaningful business insights.
+## Project Overview
+An interactive Customer Sales Performance Dashboard built in Microsoft Power BI to explore revenue, profit, profit margin, average order value, regional performance, product categories, customer segments, top products, and monthly trends.
 
-The dashboard provides an overview of revenue, profit, profit margin, average order value, regional performance, product categories, and customer segments.
-
-Tools & Technologies
+## Tools & Technologies
 - Microsoft Power BI
-- DAX (Data Analysis Expressions)
-- Microsoft Excel
+- DAX
 - Power Query
+- Microsoft Excel
 
-Dashboard Features
+## Dashboard Features
+- KPI cards: Total Revenue, Total Profit, Average Order Value, and Profit Margin
+- Revenue and profit by region
+- Revenue by product category
+- Top 10 products by revenue
+- Monthly revenue and profit trends
+- Revenue by customer segment
+- Interactive slicers for Region, Product Category, and Segment
 
-1. Key Performance Indicators (KPIs)
-- Total Revenue
-- Total Profit
-- Average Order Value
-- Profit Margin
+## Data
+The `Dataset` folder contains the source data exported from the `Raw Data` worksheet of the supplied Excel workbook. The dataset contains 50 order records.
 
-2. Sales Analysis
-- Revenue by Region
-- Profit by Region
-- Revenue by Product Category
-- Profit by Product Category
+## DAX Measures
 
-3. Product Analysis
-- Top 10 Products based on sales value
-
-4. Trend Analysis
-- Monthly Revenue Trend
-- Monthly Profit Trend
-
-5. Customer Segment Analysis
-- Revenue distribution across Consumer, Corporate and Home Office segments.
-
-6. Interactive Filters
-- Region
-- Product Category
-- Customer Segment
-
-DAX Measures
-
-Total Revenue
 ```DAX
 Total Revenue = SUM('Raw Data'[Order Value])
 ```
 
-Total Profit
 ```DAX
 Total Profit = SUM('Raw Data'[Profit])
 ```
 
-Average Order Value
 ```DAX
 Average Order Value = AVERAGE('Raw Data'[Order Value])
 ```
 
-Profit Margin
 ```DAX
 Profit Margin =
 DIVIDE([Total Profit], [Total Revenue], 0)
 ```
 
-Business Insights
-- Compared revenue and profit performance across different regions.
-- Identified high-performing product categories.
-- Analyzed the top-selling products.
-- Evaluated monthly revenue and profit trends.
-- Compared sales contribution across customer segments.
+Format the Profit Margin measure as Percentage in Power BI.
 
-Project Deliverables
-- Interactive Power BI dashboard (.pbix)
-- Source dataset
-- Dashboard screenshots
-- Project documentation
+## Key Findings
+See [`Documentation/Key_Insights.md`](Documentation/Key_Insights.md) for findings calculated from the supplied workbook.
 
-Author
+## Repository Structure
+```text
+customer-sales-performance-dashboard/
+├── Dataset/
+│   └── customer_sales_data.csv
+├── PowerBI/
+│   └── (add your .pbix file here)
+├── Dashboard_Screenshots/
+│   └── dashboard_overview.png
+├── Documentation/
+│   └── Key_Insights.md
+├── .gitignore
+└── README.md
+```
+
+## How to Use
+1. Open Power BI Desktop.
+2. Import `Dataset/customer_sales_data.csv`.
+3. Create the DAX measures listed above.
+4. Recreate or open the report after adding your `.pbix` file to the `PowerBI` folder.
+5. Use the slicers to explore performance by region, category, and segment.
+
+## Author
 Taiba Khalid
-
-Aspiring Data Analyst | Power BI | SQL | Excel | Python
